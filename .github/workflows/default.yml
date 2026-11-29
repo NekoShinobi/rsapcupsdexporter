@@ -62,9 +62,9 @@ jobs:
       # https://github.com/sigstore/cosign-installer
       - name: Install cosign
         if: github.event_name != 'pull_request'
-        uses: sigstore/cosign-installer@v4.1.2
+        uses: sigstore/cosign-installer@v4.1.4
         with:
-          cosign-release: 'v3.1.4'
+          cosign-release: 'v3.1.6'
 
       - name: Setup Docker buildx
         uses: docker/setup-buildx-action@v4
