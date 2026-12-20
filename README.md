@@ -164,9 +164,20 @@ services:
       INTERVAL: 10
       TIMEOUT: 15
     ports:
-      - "9090:9090"
+      - "${METRICS_PORT:-9090}:9090"
     restart: unless-stopped
 ```
+
+Metrics are published on host port 9090 by default, which is also Prometheus's
+own default port. To use a different one, set `METRICS_PORT` in a `.env` file
+next to the Compose file, or in the shell:
+
+```bash
+METRICS_PORT=9190 docker compose up -d
+```
+
+This changes only the host port. The exporter keeps listening on 9090 inside the
+container, so leave `METRICS_PORT: 9090` under `environment` as it is.
 
 ### Binary
 

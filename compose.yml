@@ -2,7 +2,7 @@ services:
   rsapcupsdexporter:
     build: .
     ports:
-      - "9090:9090"
+      - "${METRICS_PORT:-9090}:9090"
     environment:
       - RUST_LOG=info
       # Comma-separated list of host or host:port targets, e.g.
